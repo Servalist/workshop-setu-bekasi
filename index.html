@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijual Workshop & Gudang Industri - Awirarangan, Setu, Bekasi</title>
+    <meta name="description" content="Dijual properti Workshop, Gudang Industri & Kantor siap pakai di Awirarangan, Setu, Kabupaten Bekasi. Akses kendaraan berat, dekat kawasan industri MM2100 & Tol Cimanggis-Cibitung.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Konfigurasi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#020617',
+                        },
+                        industrial: {
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-industrial-600 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- PANDUAN KONFIGURASI GITHUB PAGES & NOMOR WHATSAPP                     -->
+    <!-- 1. Pastikan seluruh file gambar (.jpg) berada di folder yang sama     -->
+    <!--    dengan file index.html ini saat di-upload ke GitHub.               -->
+    <!-- 2. Ubah nomor WhatsApp pada variabel WHATSAPP_NUMBER di bagian        -->
+    <!--    <script> paling bawah (format: 6281234567890 tanpa tanda +).       -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. NAVBAR (Sticky & Responsif) -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Brand -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-industrial-600 flex items-center justify-center text-white shadow-md group-hover:bg-industrial-500 transition">
+                        <i class="fa-solid fa-industry text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block text-white font-bold text-base sm:text-lg leading-tight tracking-tight">Workshop & Gudang</span>
+                        <span class="block text-industrial-500 text-xs font-semibold uppercase tracking-wider">Setu • Kab. Bekasi</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#keunggulan" class="text-sm font-medium text-slate-300 hover:text-white transition">Keunggulan</a>
+                    <a href="#galeri" class="text-sm font-medium text-slate-300 hover:text-white transition">Galeri Foto</a>
+                    <a href="#spesifikasi" class="text-sm font-medium text-slate-300 hover:text-white transition">Spesifikasi</a>
+                    <a href="#lokasi" class="text-sm font-medium text-slate-300 hover:text-white transition">Lokasi</a>
+                    <a href="#kontak" class="text-sm font-medium text-slate-300 hover:text-white transition">Hubungi Kami</a>
+                </nav>
+
+                <!-- Tombol CTA WhatsApp Desktop -->
+                <div class="hidden md:flex items-center">
+                    <button onclick="openWhatsAppDirect('Halo, saya tertarik dengan properti Workshop & Gudang di Awirarangan, Setu, Bekasi. Mohon info detailnya.')" 
+                            class="inline-flex items-center gap-2 bg-industrial-600 hover:bg-industrial-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-md transition duration-200 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Hubungi via WA</span>
+                    </button>
+                </div>
+
+                <!-- Tombol Hamburger Mobile -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="text-slate-300 hover:text-white p-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-industrial-500">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-slate-800 px-4 pt-3 pb-6 space-y-2">
+            <a href="#keunggulan" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-white">Keunggulan</a>
+            <a href="#galeri" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-white">Galeri Foto</a>
+            <a href="#spesifikasi" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-white">Spesifikasi</a>
+            <a href="#lokasi" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-white">Lokasi</a>
+            <a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-white">Hubungi Kami</a>
+            <div class="pt-3">
+                <button onclick="openWhatsAppDirect('Halo, saya tertarik dengan properti Workshop & Gudang di Awirarangan, Setu, Bekasi.')" 
+                        class="w-full flex items-center justify-center gap-2 bg-industrial-600 hover:bg-industrial-700 text-white font-semibold px-4 py-3 rounded-lg shadow">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Chat WhatsApp Sekarang</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative bg-navy-900 text-white overflow-hidden">
+        <!-- Pattern Latar Halus -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#94a3b8 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Konten Teks Kiri -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800 border border-slate-700 text-industrial-500 text-xs sm:text-sm font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-industrial-500 animate-pulse"></span>
+                        <span>DIJUAL LANGSUNG • SIAP OPERASIONAL</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                        Dijual Properti Workshop, Gudang & Kantor Industri di <span class="text-industrial-500">Setu, Bekasi</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Berlokasi strategis di <strong class="text-white">Awirarangan, Kec. Setu, Kab. Bekasi</strong>. Dilengkapi akses gerbang lebar untuk kendaraan berat, halaman paving block luas, bangunan workshop atap tinggi, serta pos jaga permanen. Sangat dekat dengan kawasan industri <strong class="text-white">MM2100, EJIP, Hyundai</strong>, serta akses <strong class="text-white">Tol Cimanggis–Cibitung</strong>.
+                    </p>
+
+                    <!-- Highlight Poin Cepat -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-800">
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">Akses Kendaraan</p>
+                            <p class="text-sm sm:text-base font-bold text-white mt-0.5">Truk & Kontainer</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">Konstruksi</p>
+                            <p class="text-sm sm:text-base font-bold text-white mt-0.5">Baja Tinggi & Beton</p>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">Kawasan</p>
+                            <p class="text-sm sm:text-base font-bold text-white mt-0.5">Awirarangan, Setu</p>
+                        </div>
+                    </div>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <button onclick="openWhatsAppDirect('Halo, saya ingin menjadwalkan survei lokasi properti Workshop & Gudang di Awirarangan, Setu, Bekasi.')" 
+                                class="inline-flex items-center justify-center gap-2.5 bg-industrial-600 hover:bg-industrial-700 text-white font-bold px-6 py-4 rounded-xl shadow-lg shadow-industrial-600/20 transition duration-200 cursor-pointer text-center">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Jadwalkan Survei Lokasi (WhatsApp)</span>
+                        </button>
+                        <a href="#galeri" 
+                           class="inline-flex items-center justify-center gap-2 bg-navy-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold px-6 py-4 rounded-xl transition duration-200 text-center">
+                            <i class="fa-regular fa-images"></i>
+                            <span>Lihat Galeri Properti</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Foto Utama Kanan (IMG-20261211-WA0008.jpg) -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-slate-700/80 bg-navy-800 group">
+                        <!-- Gambar Utama: Tampak Depan Gerbang Biru & Tembok Keliling -->
+                        <img src="IMG-20261211-WA0008.jpg" 
+                             alt="Tampak Depan Gerbang Utama Workshop Setu Bekasi" 
+                             onerror="this.src='https://placehold.co/800x600/1E293B/F8FAFC?text=Tampak+Depan+Gerbang+Workshop+Setu'"
+                             class="w-full h-72 sm:h-96 object-cover object-center group-hover:scale-105 transition duration-500">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent"></div>
+                        
+                        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-industrial-500 block">Tampak Depan</span>
+                                <p class="text-sm font-medium text-slate-100">Gerbang Besi Geser Lebar & Pagar Beton Keliling</p>
+                            </div>
+                            <button onclick="openLightbox(0)" class="w-10 h-10 rounded-full bg-white/20 hover:bg-industrial-600 backdrop-blur-sm flex items-center justify-center text-white transition cursor-pointer" title="Perbesar Foto">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KEUNGGULAN UTAMA (4 KARTU) -->
+    <section id="keunggulan" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span class="text-industrial-600 font-bold text-xs sm:text-sm uppercase tracking-widest">Nilai Investasi & Operasional</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+                    Keunggulan Utama Properti
+                </h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    Dirancang khusus untuk mendukung kelancaran aktivitas manufaktur, fabrikasi, maupun distribusi logistik skala menengah hingga besar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Kartu 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/80 hover:border-industrial-500/50 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-industrial-500 flex items-center justify-center text-xl mb-5 shadow-sm">
+                        <i class="fa-solid fa-truck-moving"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2.5">Akses Kendaraan Berat & Kontainer</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Gerbang geser besi tinggi dan lebar dengan halaman paving block yang luas, memudahkan keluar-masuk serta manuver truk besar dan forklift bongkar muat.
+                    </p>
+                </div>
+
+                <!-- Kartu 2 -->
+                <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/80 hover:border-industrial-500/50 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-industrial-500 flex items-center justify-center text-xl mb-5 shadow-sm">
+                        <i class="fa-solid fa-warehouse"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2.5">Bangunan Workshop Tinggi & Kokoh</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Struktur rangka baja tinggi dengan sirkulasi udara dan pencahayaan optimal. Sangat ideal untuk bengkel fabrikasi logam, perakitan mesin, maupun gudang logistik.
+                    </p>
+                </div>
+
+                <!-- Kartu 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/80 hover:border-industrial-500/50 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-industrial-500 flex items-center justify-center text-xl mb-5 shadow-sm">
+                        <i class="fa-solid fa-building-shield"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2.5">Fasilitas Pos Keamanan & Kantor</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Dilengkapi bangunan pos jaga bata ekspos permanen dengan jendela dan pintu kaca di area pintu masuk utama, serta ruang administrasi operasional di dalam area.
+                    </p>
+                </div>
+
+                <!-- Kartu 4 -->
+                <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/80 hover:border-industrial-500/50 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-industrial-500 flex items-center justify-center text-xl mb-5 shadow-sm">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2.5">Keamanan Terjamin & Tertutup</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Seluruh area properti dikelilingi tembok beton keliling tinggi yang dilengkapi kawat berduri dan gerbang utama besi kokoh yang dapat dikunci rapat.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. GALERI FOTO PROPERTI (Dengan Lightbox Modal) -->
+    <section id="galeri" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-industrial-600 font-bold text-xs sm:text-sm uppercase tracking-widest">Dokumentasi Lokasi</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+                        Galeri Foto Properti
+                    </h2>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base max-w-md">
+                    Klik pada foto untuk memperbesar tampilan dan melihat detail kondisi gerbang, halaman, pos jaga, hingga area dalam workshop.
+                </p>
+            </div>
+
+            <!-- Grid Galeri 6 Foto (Nama file disesuaikan persis dengan file upload) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- Foto 1: IMG-20261211-WA0008.jpg -->
+                <div onclick="openLightbox(0)" class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 cursor-pointer flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-slate-200">
+                        <img src="IMG-20261211-WA0008.jpg" 
+                             alt="Tampak Depan & Gerbang Utama" 
+                             onerror="this.src='https://placehold.co/600x450/1E293B/F8FAFC?text=IMG-20261211-WA0008.jpg'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 right-3 bg-navy-900/80 text-white text-xs font-medium px-2.5 py-1 rounded-md backdrop-blur-sm">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Perbesar
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base group-hover:text-industrial-600 transition">Tampak Depan & Gerbang Utama</h3>
+                            <p class="text-slate-600 text-sm mt-1.5">Gerbang besi geser biru lebar dengan tembok beton keliling tinggi dan kawat pengaman.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 2: IMG-20261211-WA0006.jpg -->
+                <div onclick="openLightbox(1)" class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 cursor-pointer flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-slate-200">
+                        <img src="IMG-20261211-WA0006.jpg" 
+                             alt="Akses Masuk & Halaman Paving" 
+                             onerror="this.src='https://placehold.co/600x450/1E293B/F8FAFC?text=IMG-20261211-WA0006.jpg'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 right-3 bg-navy-900/80 text-white text-xs font-medium px-2.5 py-1 rounded-md backdrop-blur-sm">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Perbesar
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base group-hover:text-industrial-600 transition">Akses Masuk & Halaman Paving</h3>
+                            <p class="text-slate-600 text-sm mt-1.5">Akses jalan cor dan paving block lebar untuk keluar-masuk kendaraan berat menuju area workshop.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 3: IMG-20261211-WA0007.jpg -->
+                <div onclick="openLightbox(2)" class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 cursor-pointer flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-slate-200">
+                        <img src="IMG-20261211-WA0007.jpg" 
+                             alt="Pos Keamanan / Kantor Depan" 
+                             onerror="this.src='https://placehold.co/600x450/1E293B/F8FAFC?text=IMG-20261211-WA0007.jpg'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 right-3 bg-navy-900/80 text-white text-xs font-medium px-2.5 py-1 rounded-md backdrop-blur-sm">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Perbesar
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base group-hover:text-industrial-600 transition">Pos Keamanan / Kantor Depan</h3>
+                            <p class="text-slate-600 text-sm mt-1.5">Bangunan permanen bata ekspos dengan jendela aluminium, pintu kaca, dan lantai keramik.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 4: IMG-20261211-WA0003.jpg -->
+                <div onclick="openLightbox(3)" class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 cursor-pointer flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-slate-200">
+                        <img src="IMG-20261211-WA0003.jpg" 
+                             alt="Area Halaman Luas & Bongkar Muat" 
+                             onerror="this.src='https://placehold.co/600x450/1E293B/F8FAFC?text=IMG-20261211-WA0003.jpg'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 right-3 bg-navy-900/80 text-white text-xs font-medium px-2.5 py-1 rounded-md backdrop-blur-sm">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Perbesar
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base group-hover:text-industrial-600 transition">Area Halaman Luas & Bongkar Muat</h3>
+                            <p class="text-slate-600 text-sm mt-1.5">Halaman paving block memadai untuk operasional forklift berat, penyimpanan kontainer, dan parkir.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 5: IMG-20261211-WA0004.jpg -->
+                <div onclick="openLightbox(4)" class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 cursor-pointer flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-slate-200">
+                        <img src="IMG-20261211-WA0004.jpg" 
+                             alt="Area Dalam Workshop" 
+                             onerror="this.src='https://placehold.co/600x450/1E293B/F8FAFC?text=IMG-20261211-WA0004.jpg'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 right-3 bg-navy-900/80 text-white text-xs font-medium px-2.5 py-1 rounded-md backdrop-blur-sm">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Perbesar
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base group-hover:text-industrial-600 transition">Area Dalam Workshop</h3>
+                            <p class="text-slate-600 text-sm mt-1.5">Ruang produksi & fabrikasi luas dengan struktur atap tinggi, pintu geser besar, dan lantai cor beton.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 6: IMG-20261211-WA0002.jpg -->
+                <div onclick="openLightbox(5)" class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 cursor-pointer flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-slate-200">
+                        <img src="IMG-20261211-WA0002.jpg" 
+                             alt="Interior Gudang & Ruang Kerja" 
+                             onerror="this.src='https://placehold.co/600x450/1E293B/F8FAFC?text=IMG-20261211-WA0002.jpg'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 right-3 bg-navy-900/80 text-white text-xs font-medium px-2.5 py-1 rounded-md backdrop-blur-sm">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Perbesar
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base group-hover:text-industrial-600 transition">Interior Gudang & Ruang Kerja</h3>
+                            <p class="text-slate-600 text-sm mt-1.5">Layout ruangan fleksibel untuk penempatan mesin berat, penyimpanan stok barang, dan area admin.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SPESIFIKASI & POTENSI PENGGUNAAN -->
+    <section id="spesifikasi" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Tabel Spesifikasi Kiri -->
+                <div class="lg:col-span-7">
+                    <span class="text-industrial-600 font-bold text-xs sm:text-sm uppercase tracking-widest">Detail Teknis Properti</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight mb-6">
+                        Spesifikasi Bangunan & Lahan
+                    </h2>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <table class="w-full text-left border-collapse">
+                            <tbody class="divide-y divide-slate-200 text-sm sm:text-base">
+                                <tr class="hover:bg-slate-50 transition">
+                                    <th class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/70 w-1/3">Lokasi</th>
+                                    <td class="py-4 px-5 text-slate-700">Awirarangan, Kec. Setu, Kab. Bekasi, Jawa Barat</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <th class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/70">Peruntukan Ideal</th>
+                                    <td class="py-4 px-5 text-slate-700">Workshop Fabrikasi, Gudang Logistik, Pool Alat Berat, Manufaktur</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <th class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/70">Struktur Bangunan</th>
+                                    <td class="py-4 px-5 text-slate-700">Dinding batako/bata kokoh, rangka atap baja tinggi dengan ventilasi baik</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <th class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/70">Lantai & Halaman</th>
+                                    <td class="py-4 px-5 text-slate-700">Lantai dalam cor beton heavy-duty & halaman luar full paving block</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <th class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/70">Fasilitas Pendukung</th>
+                                    <td class="py-4 px-5 text-slate-700">Pos Security permanen, pagar tembok keliling tinggi, akses gerbang geser lebar</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <th class="py-4 px-5 font-semibold text-navy-900 bg-slate-50/70">Legalitas & Harga</th>
+                                    <td class="py-4 px-5 text-slate-700">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800 mr-2">Siap Transaksi</span>
+                                        Hubungi langsung untuk detail luas tanah, luas bangunan, dan penawaran harga terbaik.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Potensi Bisnis & Aksesibilitas Kanan -->
+                <div id="lokasi" class="lg:col-span-5 space-y-6">
+                    <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-industrial-600/20 border border-industrial-500/40 text-industrial-500 flex items-center justify-center">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Keunggulan Lokasi Setu</h3>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Koridor industri Setu – Cikarang merupakan kawasan pertumbuhan manufaktur dan logistik paling aktif di koridor timur Jakarta.
+                        </p>
+
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-industrial-500 mt-1"></i>
+                                <span><strong class="text-white">Dekat Kawasan Industri Utama:</strong> Akses cepat menuju Kawasan Industri MM2100, EJIP, Hyundai, dan Delta Silicon.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-industrial-500 mt-1"></i>
+                                <span><strong class="text-white">Konektivitas Jalan Tol:</strong> Terjangkau dari Gerbang Tol Setu / Burangkeng (Tol Cimanggis–Cibitung JORR 2) dan Tol Jakarta–Cikampek.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-industrial-500 mt-1"></i>
+                                <span><strong class="text-white">Lingkungan Kondusif:</strong> Berada di area Awirarangan yang sudah terbiasa dengan aktivitas operasional industri dan kendaraan niaga.</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-8 pt-6 border-t border-slate-800">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Awirarangan,+Setu,+Kabupaten+Bekasi,+Jawa+Barat" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-navy-900 font-bold py-3 px-4 rounded-xl transition text-sm">
+                                <i class="fa-solid fa-map-location-dot text-industrial-600"></i>
+                                <span>Buka Area Awirarangan di Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. BAGIAN KONTAK & CTA PENUTUP -->
+    <section id="kontak" class="py-16 sm:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span class="text-industrial-600 font-bold text-xs sm:text-sm uppercase tracking-widest">Informasi & Survei</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+                    Jadwalkan Kunjungan atau Minta Detail Harga
+                </h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    Silakan isi formulir singkat di bawah ini untuk terhubung langsung via WhatsApp dengan tim pemasaran properti kami.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+                
+                <!-- Formulir Interaktif WhatsApp (Sisi Kiri) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="text-xl font-bold text-navy-900 mb-6 flex items-center gap-2">
+                        <i class="fa-regular fa-calendar-check text-industrial-600"></i>
+                        <span>Formulir Permintaan Info & Survei</span>
+                    </h3>
+
+                    <form id="wa-inquiry-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap *</label>
+                                <input type="text" id="nama" name="nama" required placeholder="Contoh: Budi Santoso"
+                                       class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-industrial-600 focus:ring-2 focus:ring-industrial-600/20 outline-none transition text-sm">
+                            </div>
+                            <div>
+                                <label for="perusahaan" class="block text-sm font-semibold text-slate-700 mb-1.5">Perusahaan / Bidang Usaha</label>
+                                <input type="text" id="perusahaan" name="perusahaan" placeholder="Contoh: PT Maju Jaya / Fabrikasi"
+                                       class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-industrial-600 focus:ring-2 focus:ring-industrial-600/20 outline-none transition text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="jadwal" class="block text-sm font-semibold text-slate-700 mb-1.5">Rencana Jadwal Survei / Kebutuhan</label>
+                            <select id="jadwal" name="jadwal"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-industrial-600 focus:ring-2 focus:ring-industrial-600/20 outline-none transition text-sm bg-white">
+                                <option value="Minta info detail luas & harga terlebih dahulu">Minta info detail luas & harga terlebih dahulu</option>
+                                <option value="Survei lokasi minggu ini (Hari Kerja)">Survei lokasi minggu ini (Hari Kerja)</option>
+                                <option value="Survei lokasi akhir pekan (Sabtu/Minggu)">Survei lokasi akhir pekan (Sabtu / Minggu)</option>
+                                <option value="Diskusi langsung dengan pemilik/perwakilan">Diskusi langsung dengan pemilik / perwakilan</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="pesan" class="block text-sm font-semibold text-slate-700 mb-1.5">Pesan Tambahan</label>
+                            <textarea id="pesan" name="pesan" rows="3" placeholder="Tuliskan pertanyaan spesifik mengenai daya listrik, lebar akses jalan, atau legalitas..."
+                                      class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-industrial-600 focus:ring-2 focus:ring-industrial-600/20 outline-none transition text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" 
+                                class="w-full inline-flex items-center justify-center gap-2.5 bg-industrial-600 hover:bg-industrial-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-industrial-600/20 transition duration-200 cursor-pointer text-base">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Kirim Pesan via WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Kartu Kontak Langsung & Peta Lokasi (Sisi Kanan) -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-md bg-industrial-600/20 text-industrial-500 text-xs font-bold uppercase tracking-wider mb-4">
+                            Kontak Pemasaran
+                        </span>
+                        <h3 class="text-2xl font-bold mb-3">Respon Cepat & Transparan</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Kami siap membantu menyediakan dokumen pendukung, titik koordinat presisi, serta mendampingi Anda saat peninjauan langsung ke lokasi di Awirarangan, Setu.
+                        </p>
+
+                        <div class="space-y-4 border-t border-slate-800 pt-6">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-navy-800 flex items-center justify-center text-industrial-500 shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-map-pin"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase tracking-wider">Alamat Properti</p>
+                                    <p class="text-sm font-medium text-white mt-0.5">Kp. Awirarangan, Kec. Setu, Kabupaten Bekasi, Jawa Barat 17320</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-navy-800 flex items-center justify-center text-industrial-500 shrink-0 mt-0.5">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase tracking-wider">WhatsApp / Telepon</p>
+                                    <p class="text-sm font-medium text-white mt-0.5" id="display-phone-number">+62 895-1355-2827</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-navy-800 flex items-center justify-center text-industrial-500 shrink-0 mt-0.5">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase tracking-wider">Jadwal Survei</p>
+                                    <p class="text-sm font-medium text-white mt-0.5">Senin – Sabtu (08.30 – 17.00 WIB) dengan janji temu</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-800 space-y-3">
+                        <button onclick="openWhatsAppDirect('Halo, saya ingin meminta titik share location Google Maps untuk Workshop di Awirarangan, Setu.')" 
+                                class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-xl transition cursor-pointer text-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Minta Share Location via WA</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+            <div class="flex items-center gap-2.5 text-white font-semibold">
+                <i class="fa-solid fa-industry text-industrial-500"></i>
+                <span>Workshop & Gudang Industri Setu</span>
+            </div>
+            <p class="text-center sm:text-right text-xs sm:text-sm">
+                &copy; 2026 Properti Workshop Awirarangan, Setu, Kab. Bekasi. Hak Cipta Dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL LIGHTBOX GALERI FOTO (Interaktif)                               -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-navy-950/95 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightboxOnBackdrop(event)">
+        <div class="relative max-w-5xl w-full bg-navy-900 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
+            <!-- Header Modal -->
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
+                <div>
+                    <h4 id="lightbox-title" class="text-white font-bold text-sm sm:text-base">Judul Foto</h4>
+                    <p id="lightbox-counter" class="text-xs text-slate-400">Foto 1 dari 6</p>
+                </div>
+                <button onclick="closeLightbox()" aria-label="Tutup Galeri" class="w-9 h-9 rounded-lg bg-navy-800 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Kontainer Gambar Utama -->
+            <div class="relative bg-black flex items-center justify-center h-[55vh] sm:h-[68vh]">
+                <img id="lightbox-img" src="" alt="Preview Foto Properti" class="max-h-full max-w-full object-contain">
+                
+                <!-- Tombol Sebelumnya -->
+                <button onclick="changeSlide(-1)" aria-label="Foto Sebelumnya" class="absolute left-3 sm:left-5 w-11 h-11 rounded-full bg-navy-900/80 hover:bg-industrial-600 text-white border border-slate-700 flex items-center justify-center transition cursor-pointer shadow-lg">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <!-- Tombol Berikutnya -->
+                <button onclick="changeSlide(1)" aria-label="Foto Berikutnya" class="absolute right-3 sm:right-5 w-11 h-11 rounded-full bg-navy-900/80 hover:bg-industrial-600 text-white border border-slate-700 flex items-center justify-center transition cursor-pointer shadow-lg">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Caption Bawah -->
+            <div class="px-5 py-4 bg-navy-900 border-t border-slate-800">
+                <p id="lightbox-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERAKTIVITAS (Tanpa LocalStorage/SessionStorage/Cookies) -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // PENGATURAN NOMOR WHATSAPP UTAMA
+        // Ganti nomor di bawah ini dengan nomor WhatsApp Anda (awalan 62, tanpa +)
+        // =========================================================================
+        const WHATSAPP_NUMBER = "6289513552827";
+
+        // Data Galeri Foto (Nama file sesuai persis dengan file yang diunggah)
+        const galleryItems = [
+            {
+                src: "IMG-20261211-WA0008.jpg",
+                title: "Tampak Depan & Gerbang Utama",
+                desc: "Gerbang besi geser biru lebar dengan tembok beton keliling tinggi dan kawat pengaman."
+            },
+            {
+                src: "IMG-20261211-WA0006.jpg",
+                title: "Akses Masuk & Halaman Paving",
+                desc: "Akses jalan cor dan paving block lebar untuk keluar-masuk kendaraan berat menuju area workshop."
+            },
+            {
+                src: "IMG-20261211-WA0007.jpg",
+                title: "Pos Keamanan / Kantor Depan",
+                desc: "Bangunan permanen bata ekspos dengan jendela aluminium, pintu kaca, dan lantai keramik."
+            },
+            {
+                src: "IMG-20261211-WA0003.jpg",
+                title: "Area Halaman Luas & Bongkar Muat",
+                desc: "Halaman paving block memadai untuk operasional forklift berat, penyimpanan kontainer, dan parkir."
+            },
+            {
+                src: "IMG-20261211-WA0004.jpg",
+                title: "Area Dalam Workshop",
+                desc: "Ruang produksi & fabrikasi luas dengan struktur atap tinggi, pintu geser besar, dan lantai cor beton."
+            },
+            {
+                src: "IMG-20261211-WA0002.jpg",
+                title: "Interior Gudang & Ruang Kerja",
+                desc: "Layout ruangan fleksibel untuk penempatan mesin berat, penyimpanan stok barang, dan area admin."
+            }
+        ];
+
+        let currentSlideIndex = 0;
+
+        // 1. Toggle Menu Navigasi Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Tutup menu mobile saat link diklik
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Fungsi Lightbox Galeri Foto
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+
+        function openLightbox(index) {
+            currentSlideIndex = index;
+            updateLightboxContent();
+            lightboxModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Mencegah scroll latar belakang
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function closeLightboxOnBackdrop(event) {
+            if (event.target === lightboxModal) {
+                closeLightbox();
+            }
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex = (currentSlideIndex + direction + galleryItems.length) % galleryItems.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const item = galleryItems[currentSlideIndex];
+            lightboxImg.src = item.src;
+            lightboxImg.onerror = function() {
+                this.src = `https://placehold.co/900x600/1E293B/F8FAFC?text=${encodeURIComponent(item.src)}`;
+            };
+            lightboxTitle.textContent = item.title;
+            lightboxDesc.textContent = item.desc;
+            lightboxCounter.textContent = `Foto ${currentSlideIndex + 1} dari ${galleryItems.length}`;
+        }
+
+        // Navigasi keyboard untuk Lightbox (Escape, Panah Kiri, Panah Kanan)
+        document.addEventListener('keydown', (e) => {
+            if (!lightboxModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changeSlide(-1);
+                if (e.key === 'ArrowRight') changeSlide(1);
+            }
+        });
+
+        // 3. Fungsi Integrasi WhatsApp
+        function openWhatsAppDirect(message) {
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const nama = document.getElementById('nama').value.trim();
+            const perusahaan = document.getElementById('perusahaan').value.trim() || '-';
+            const jadwal = document.getElementById('jadwal').value;
+            const pesan = document.getElementById('pesan').value.trim() || '-';
+
+            const formattedMessage = 
+`Halo, saya tertarik dengan properti *Workshop & Gudang Industri di Awirarangan, Setu, Bekasi*.
+
+*Data Peminat:*
+• Nama: ${nama}
+• Perusahaan/Usaha: ${perusahaan}
+• Rencana/Kebutuhan: ${jadwal}
+• Catatan: ${pesan}
+
+Mohon informasinya lebih lanjut. Terima kasih.`;
+
+            openWhatsAppDirect(formattedMessage);
+        }
+    </script>
+</body>
+</html>
